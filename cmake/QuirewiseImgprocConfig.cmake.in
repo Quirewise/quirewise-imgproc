@@ -1,0 +1,10 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(QuirewisePixel 1.0 CONFIG)
+find_dependency(QuirewiseGeometry 0.1 CONFIG)
+find_dependency(QuirewiseColor 0.1 CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/QuirewiseImgprocTargets.cmake")
+
+check_required_components(QuirewiseImgproc)
