@@ -9,9 +9,30 @@ option(QUIREWISE_IMGPROC_BUILD_SHARED "Build quirewise_imgproc as a shared libra
 option(QUIREWISE_IMGPROC_BUILD_EXAMPLES "Build in-tree example executables" ON)
 option(QUIREWISE_IMGPROC_BUILD_BENCH "Build the imgproc benchmark tool" ON)
 
-find_package(QuirewisePixel 1.0 CONFIG REQUIRED)
-find_package(QuirewiseGeometry 0.1 CONFIG REQUIRED)
-find_package(QuirewiseColor 0.1 CONFIG REQUIRED)
+if(NOT TARGET Quirewise::Pixel)
+    if(QUIREWISE_PIXEL_SOURCE_DIR)
+        add_subdirectory("${QUIREWISE_PIXEL_SOURCE_DIR}"
+                         "${CMAKE_CURRENT_BINARY_DIR}/quirewise-pixel")
+    else()
+        find_package(QuirewisePixel 1.0 CONFIG REQUIRED)
+    endif()
+endif()
+if(NOT TARGET Quirewise::Geometry)
+    if(QUIREWISE_GEOMETRY_SOURCE_DIR)
+        add_subdirectory("${QUIREWISE_GEOMETRY_SOURCE_DIR}"
+                         "${CMAKE_CURRENT_BINARY_DIR}/quirewise-geometry")
+    else()
+        find_package(QuirewiseGeometry 0.1 CONFIG REQUIRED)
+    endif()
+endif()
+if(NOT TARGET Quirewise::Color)
+    if(QUIREWISE_COLOR_SOURCE_DIR)
+        add_subdirectory("${QUIREWISE_COLOR_SOURCE_DIR}"
+                         "${CMAKE_CURRENT_BINARY_DIR}/quirewise-color")
+    else()
+        find_package(QuirewiseColor 0.1 CONFIG REQUIRED)
+    endif()
+endif()
 
 set(QWI_LIBRARY_TYPE STATIC)
 if(QUIREWISE_IMGPROC_BUILD_SHARED)
